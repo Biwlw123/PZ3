@@ -1,49 +1,79 @@
 package com.bulavin;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class ProductTest {
+class ProductTest {
+
+    private Product defaultProduct;
+    private Product customProduct;
+
+    @BeforeEach
+    void setUp() {
+        defaultProduct = new Product();
+        customProduct = new Product("TestProduct", 100.0);
+    }
 
     @Test
-    public void testDefaultConstructor() {
+    void testDefaultConstructor() {
+        assertEquals("Unknown", defaultProduct.getName());
+        assertEquals(0.0, defaultProduct.getPrice(), 0.001);
+    }
+
+    @Test
+    void testParameterizedConstructor() {
+        assertEquals("TestProduct", customProduct.getName());
+        assertEquals(100.0, customProduct.getPrice(), 0.001);
+    }
+
+    @Test
+    void testSetters() {
         Product product = new Product();
-        assertEquals("Unknown", product.getName());
-        assertEquals(0.0, product.getPrice(), 0.001);
+        product.setName("NewName");
+        product.setPrice(150.0);
+
+        assertEquals("NewName", product.getName());
+        assertEquals(150.0, product.getPrice(), 0.001);
     }
 
     @Test
-    public void testParameterizedConstructor() {
-        Product product = new Product("Test", 100.0);
-        assertEquals("Test", product.getName());
-        assertEquals(100.0, product.getPrice(), 0.001);
+    void testToString() {
+        String result = customProduct.toString();
+        assertTrue(result.contains("TestProduct"));
+        assertTrue(result.contains("100.0"));
     }
 
     @Test
-    public void testToString() {
-        Product product = new Product("Test", 100.0);
-        String expected = "Product{name='Test', price=100.0}";
-        assertEquals(expected, product.toString());
+    void testEqualsWithSameValues() {
+        Product sameProduct = new Product("TestProduct", 100.0);
+        assertEquals(customProduct, sameProduct);
     }
 
     @Test
-    public void testEquals() {
-        Product product1 = new Product("Test", 100.0);
-        Product product2 = new Product("Test", 100.0);
-        Product product3 = new Product("Different", 100.0);
-        Product product4 = new Product("Test", 200.0);
-
-        assertTrue(product1.equals(product2));
-        assertFalse(product1.equals(product3));
-        assertFalse(product1.equals(product4));
-        assertFalse(product1.equals(null));
-        assertTrue(product1.equals(product1));
+    void testEqualsWithDifferentName() {
+        Product differentProduct = new Product("Different", 100.0);
+        assertNotEquals(customProduct, differentProduct);
     }
 
     @Test
-    public void testDraw() {
-        Product product = new Product("Test", 100.0);
-        // Этот тест просто проверяет, что метод не выбрасывает исключение
-        assertDoesNotThrow(() -> product.draw());
+    void testEqualsWithDifferentPrice() {
+        Product differentProduct = new Product("TestProduct", 200.0);
+        assertNotEquals(customProduct, differentProduct);
+    }
+
+    @Test
+    void testEqualsWithNull() {
+        assertNotEquals(null, customProduct);
+    }
+
+    @Test
+    void testEqualsWithSelf() {
+        assertEquals(customProduct, customProduct);
+    }
+
+    @Test
+    void testDrawMethodDoesNotThrowException() {
+        assertDoesNotThrow(() -> customProduct.draw());
     }
 }

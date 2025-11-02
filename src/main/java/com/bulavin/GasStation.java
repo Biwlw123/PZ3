@@ -1,13 +1,13 @@
 package com.bulavin;
 
 public class GasStation implements IDrawable {
-    private String name;
-    private Product petrol92;
-    private Product petrol95;
-    private Product petrol98;
-    private Product petrol100;
-    private Product diesel;
-    private Product[] products;
+    private final String name;
+    private final Product petrol92;
+    private final Product petrol95;
+    private final Product petrol98;
+    private final Product petrol100;
+    private final Product diesel;
+    private final Product[] products;
 
     // Конструктор по умолчанию
     public GasStation() {
@@ -30,7 +30,7 @@ public class GasStation implements IDrawable {
         this.petrol98 = petrol98;
         this.petrol100 = petrol100;
         this.diesel = diesel;
-        this.products = products;
+        this.products = products != null ? products : new Product[0];
     }
 
     // Метод для вычисления средней стоимости бензина
@@ -43,7 +43,7 @@ public class GasStation implements IDrawable {
 
     // Метод для получения всех товаров на заправке
     public Product[] getAllProducts() {
-        return products;
+        return products.clone(); // возвращаем копию для защиты от изменений
     }
 
     // Метод для проверки наличия товара
@@ -56,15 +56,13 @@ public class GasStation implements IDrawable {
         return false;
     }
 
-    // Метод toString
     @Override
     public String toString() {
-        return "GasStation{name='" + name + "', petrol92=" + petrol92.getPrice() +
-                ", petrol95=" + petrol95.getPrice() + ", petrol98=" + petrol98.getPrice() +
-                ", petrol100=" + petrol100.getPrice() + ", diesel=" + diesel.getPrice() + "}";
+        return String.format("GasStation{name='%s', fuels=[92=%.1f, 95=%.1f, 98=%.1f, 100=%.1f, ДТ=%.1f]}",
+                name, petrol92.getPrice(), petrol95.getPrice(),
+                petrol98.getPrice(), petrol100.getPrice(), diesel.getPrice());
     }
 
-    // Метод equals
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -79,23 +77,18 @@ public class GasStation implements IDrawable {
                 diesel.equals(that.diesel);
     }
 
-    // Реализация метода draw из интерфейса IDrawable
     @Override
     public void draw() {
-        System.out.println("Автозаправка: " + name +
-                ", 92: " + petrol92.getPrice() + " руб." +
-                ", 95: " + petrol95.getPrice() + " руб." +
-                ", 98: " + petrol98.getPrice() + " руб." +
-                ", 100: " + petrol100.getPrice() + " руб." +
-                ", ДТ: " + diesel.getPrice() + " руб.");
+        System.out.printf("Автозаправка: %s | 92: %.1f руб. | 95: %.1f руб. | 98: %.1f руб. | 100: %.1f руб. | ДТ: %.1f руб.%n",
+                name, petrol92.getPrice(), petrol95.getPrice(),
+                petrol98.getPrice(), petrol100.getPrice(), diesel.getPrice());
     }
 
-    // Геттеры
+    // Только геттеры (без сеттеров)
     public String getName() { return name; }
     public Product getPetrol92() { return petrol92; }
     public Product getPetrol95() { return petrol95; }
     public Product getPetrol98() { return petrol98; }
     public Product getPetrol100() { return petrol100; }
     public Product getDiesel() { return diesel; }
-    public Product[] getProducts() { return products; }
 }
